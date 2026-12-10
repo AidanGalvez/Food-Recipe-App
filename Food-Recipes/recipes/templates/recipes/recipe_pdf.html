@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ recipe.name }}</title>
+</head>
+<body style="background-color: blanchedalmond;">
+    <h1>{{ recipe.name }}</h1>
+    <div style="background-color: #a5bb94;">
+        <p><strong>Diet:</strong> {{ recipe.get_diet_display }}</p>
+        <p><strong>Rating:</strong> <p>
+                <span style="color: #ffc107;">{{ recipe.rating_stars }}</span>
+                {{ recipe.average_rating|floatformat:1 }}/5
+                ({{ recipe.rating_count }} ratings)
+            </p>
+        <p><strong>Prep Time:</strong> {{ recipe.prep_time }} minutes</p>
+        <p><strong>Cook Time:</strong> {{ recipe.cook_time }} minutes</p>
+        <p><strong>Servings:</strong> {{ recipe.servings }}</p>
+    </div>
+    <h3>Ingredients</h3>
+    <p>{{ recipe.ingredients|linebreaksbr }}</p>
+    <h3>Instructions</h3>
+    <p>{{ recipe.instructions|linebreaksbr }}</p>
+</body>
+</html>

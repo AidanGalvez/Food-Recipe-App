@@ -1,0 +1,90 @@
+
+{% extends "Food-Recipes/base.html" %}
+{% load static %}
+{% block body %}
+<div class="content">
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+        <a href="{% url 'index' %}" class="btn btn-primary">Back to Recipes</a>
+        {% if user.is_staff %}
+            <div>
+                <a href="{% url 'recipe_form' recipe.id %}" class="btn btn-success">Edit Recipe</a>
+                <a href="{% url 'confirm_delete' recipe.id %}" class="btn btn-danger ms-2">Delete Recipe</a>
+            </div>
+        {% endif %}
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <img class="detail-image" src="{{ recipe.image.url }}" alt="{{ recipe.name }}">
+        </div>
+        <div class="col-md-6">
+            <h1>{{ recipe.name }}</h1>
+            <h3>Rate This Recipe</h3>
+            {% if user.is_authenticated %}
+                <form id="ratingForm" method="POST" action="{% url 'rate_recipe' recipe.id %}">
+                    {% csrf_token %}
+                    <div class="rating-stars">
+                        {% for star in "54321" %}
+                            <input
+                                type="radio"
+                                name="rating"
+                                value="{{ star }}"
+                                id="star{{ star }}"
+                                {% if user_rating and user_rating.rating|stringformat:"s" == star %}
+                                    checked
+                                {% endif %}
+                            >
+                            <label for="star{{ star }}">★</label>
+                        {% endfor %}
+                    </div>
+                    <p id="ratingMessage">
+                        {% if user_rating %}
+                            Your rating: {{ user_rating.rating }}/5
+                        {% else %}
+                            Select a rating
+                        {% endif %}
+                    </p>
+                </form>
+
+            {% else %}
+                <p>Log in to rate this recipe.</p>
+            {% endif %}
+
+            <p>
+                <span style="color: #ffc107;">{{ recipe.rating_stars }}</span>
+                {{ recipe.average_rating|floatformat:1 }}/5.0
+                ({{ recipe.rating_count }} ratings)
+            </p>
+            <p><strong>Diet:</strong> {{ recipe.get_diet_display }}</p>
+            <p><strong>Prep Time:</strong> {{ recipe.prep_time }} minutes</p>
+            <p><strong>Cook Time:</strong> {{ recipe.cook_time }} minutes</p>
+            <p><strong>Total Time:</strong> {{ recipe.total_time }} minutes</p>
+            <p><strong>Servings:</strong> {{ recipe.servings }}</p>
+
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'toggle_favorite' recipe.id %}" class="favorite-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        {% if recipe.is_liked %}❤{% else %}♡{% endif %}
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+
+    <hr>
+    <h3>Ingredients</h3>
+    <p>{{ recipe.ingredients|linebreaksbr }}</p>
+    <hr>
+    <h3>Instructions</h3>
+    <p>{{ recipe.instructions|linebreaksbr }}</p>
+
+    <div class="d-flex justify-content-end mt-4 mb-3">
+        <a href="{% url 'download_recipe' recipe.id %}" class="btn btn-info">Download Recipe</a>
+    </div>
+</div>
+
+<script src="{% static 'recipes/js/rating.js' %}"></script>
+<script src="{% static 'recipes/js/favorite.js' %}"></script>
+{% endblock %}
+
+

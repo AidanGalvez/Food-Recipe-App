@@ -1,0 +1,12 @@
+{% extends "Food-Recipes/base.html" %}
+{% block body%}
+<div class="title">
+    <h1>Username: {{ user.username }}</h1>
+    <h1>Email: {{ user.email }}</h1>
+    <a href="{% url 'edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+</div>
+<hr>
+<div class="title">
+    <img class="ms-5" src="{{ user.profile.image.url }}" width="400">
+</div>
+{% endblock %}

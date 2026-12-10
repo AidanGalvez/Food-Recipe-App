@@ -1,0 +1,11 @@
+{% extends "Food-Recipes/base.html" %}
+{% block body %}
+<div class="container mt-5 text-center">
+    <h2>Are you sure you want to delete {{ recipe.name }}?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirm</button>
+        <a href="{% url 'recipe_detail' recipe.id %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

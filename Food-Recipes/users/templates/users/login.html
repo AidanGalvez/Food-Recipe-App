@@ -1,0 +1,12 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'Food-Recipes/style.css' %}" />
+<form method="POST">
+    <div class = "form-control">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">Login</button>
+        <hr>
+        <p>Don't have an account? Register Now!</p>
+        <a href="/register">Register</a>
+    </div>
+</form>

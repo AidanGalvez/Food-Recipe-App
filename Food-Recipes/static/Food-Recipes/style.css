@@ -1,0 +1,153 @@
+body{
+    background-color: blanchedalmond;
+}
+
+button{
+    background-color: blanchedalmond;
+}
+
+.nav-title{
+    text-align: center;
+    width: 100%;
+    font-size: 20px;
+}
+
+.navigation {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 18vw;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links {
+    gap: 10px;
+    width: 100%;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-links .btn{
+    width: 100%;
+    padding: 5%;
+}
+
+.nav-links .btn:hover{
+    background-color: #5d6644;
+}
+
+.nav-links hr{
+    width: 100%;
+    border-top: 2px solid white;
+    opacity: 1;
+}
+
+.title,
+.content {
+    margin-left: 18vw;
+    padding-left: 10px;
+    padding-right: 15px;
+    box-sizing: border-box;
+}
+
+.recipe-container {
+    width: auto;
+    margin-left: 18vw;
+    padding: 0 15px;
+}
+
+.recipe-card {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border-radius: 12px;
+    box-sizing: border-box;
+    background-color: #a5bb94;
+}
+
+.recipe-card h3 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.food-image {
+    width: 100%;
+    height: clamp(100px, 16vw, 220px);
+    object-fit: cover;
+    border-radius: 10px;
+    background-color: #d9d9d9;
+}
+
+.form-control{
+    text-align: center;
+    margin: 0 auto;
+    margin-top: 5%;
+    align-items: center;
+    width: fit-content;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: rgb(153, 140, 140);
+}
+
+.form-control button{
+    width: 5rem;
+    height: 2.5rem;
+}
+
+.form-styling p {
+    margin-bottom: 10px;
+}
+
+.form-styling label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-styling input[type="text"],
+.form-styling select,
+.form-styling textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.form-styling .helptext {
+    display: block;
+}
+
+.detail-image {
+    width: 100%;
+    height: clamp(200px, 32vw, 420px);
+    object-fit: cover;
+    border-radius: 10px;
+    background-color: #d9d9d9;
+}
+
+.rating-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    width: fit-content;
+}
+
+.rating-stars input {
+    display: none;
+}
+
+.rating-stars label {
+    font-size: 35px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.rating-stars input:checked + label,
+.rating-stars input:checked + label ~ label {
+    color: #ffc107;
+}
